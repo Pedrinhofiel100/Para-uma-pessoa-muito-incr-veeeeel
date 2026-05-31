@@ -1,0 +1,456 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(
+        to bottom,
+        #030712,
+        #0b1433,
+        #132b63
+    );
+    color:white;
+}
+
+/* CÉU */
+
+#sky{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+/* LUA */
+
+.moon{
+    position:absolute;
+    top:15px;
+    right:15px;
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+    0 0 15px white,
+    0 0 30px white,
+    0 0 60px rgba(255,255,255,.5);
+
+    z-index:2;
+}
+
+/* TOPO */
+
+.ui{
+    position:absolute;
+
+    top:10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:95%;
+
+    text-align:center;
+
+    z-index:20;
+}
+
+.ui h1{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.ui p{
+    font-size:14px;
+    opacity:.9;
+}
+
+/* BOTÃO BUQUÊ */
+
+#bouquetBtn{
+
+    margin-top:15px;
+
+    padding:12px 24px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff6aa7,
+        #ff3475
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    display:none;
+
+    box-shadow:
+    0 0 15px rgba(255,52,117,.5);
+
+}
+
+/* JARDIM */
+
+#garden{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:35%;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        to top,
+        #0c400c,
+        #1c6f1c,
+        #38a438
+    );
+
+    z-index:5;
+}
+
+/* GRAMA */
+
+.blade{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:3px;
+
+    background:#49d149;
+
+    border-radius:10px 10px 0 0;
+
+    transform-origin:bottom;
+
+    animation:sway 3s ease-in-out infinite alternate;
+
+}
+
+@keyframes sway{
+
+    from{
+        transform:rotate(-6deg);
+    }
+
+    to{
+        transform:rotate(6deg);
+    }
+
+}
+
+/* FLORES */
+
+.flower{
+
+    position:absolute;
+
+    font-size:0;
+
+    z-index:10;
+
+    transition:
+    left 2s ease,
+    top 2s ease,
+    transform 2s ease,
+    font-size 1s ease;
+
+}
+
+.flower.grown{
+
+    font-size:42px;
+
+}
+
+/* BORBOLETAS */
+
+.butterfly{
+
+    position:absolute;
+
+    font-size:34px;
+
+    z-index:30;
+
+    cursor:pointer;
+
+    animation:
+    flap .4s infinite alternate;
+
+}
+
+@keyframes flap{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.15);
+    }
+
+}
+
+/* BUQUÊ */
+
+#bouquet{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    z-index:50;
+
+    font-size:0;
+
+}
+
+#bouquet.show{
+
+    font-size:120px;
+
+    animation:
+    bouquetAppear 1s ease;
+
+}
+
+@keyframes bouquetAppear{
+
+    from{
+
+        transform:
+        translate(-50%,-50%)
+        scale(0);
+
+    }
+
+    to{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+}
+
+/* PULSA COM A MÚSICA */
+
+.beat{
+
+    animation:
+    pulse .6s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+    50%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.15);
+
+    }
+
+    100%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+}
+
+/* MENSAGENS */
+
+#messageBox{
+
+    position:fixed;
+
+    left:50%;
+    top:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    background:
+    rgba(0,0,0,.85);
+
+    color:white;
+
+    width:80%;
+
+    max-width:320px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    display:none;
+
+    z-index:999;
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,.2);
+
+}
+
+/* BRILHOS */
+
+.sparkle{
+
+    position:absolute;
+
+    z-index:100;
+
+    font-size:20px;
+
+    pointer-events:none;
+
+    animation:
+    sparkleAnim 1s forwards;
+
+}
+
+@keyframes sparkleAnim{
+
+    to{
+
+        opacity:0;
+
+        transform:
+        translateY(-50px);
+
+    }
+
+}
+
+/* BOTÃO DE MÚSICA */
+
+#musicButton{
+
+    position:fixed;
+
+    bottom:20px;
+    right:20px;
+
+    width:75px;
+    height:75px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff5a8d,
+        #ff1f5c
+    );
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:36px;
+
+    cursor:pointer;
+
+    z-index:1000;
+
+    box-shadow:
+    0 0 15px #ff5a8d,
+    0 0 30px rgba(255,90,141,.5);
+
+}
+
+/* ROTAÇÃO */
+
+.rotating{
+
+    animation:
+    spin 4s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* CELULAR */
+
+@media(max-width:600px){
+
+    .ui h1{
+        font-size:20px;
+    }
+
+    .ui p{
+        font-size:13px;
+    }
+
+    #bouquet.show{
+        font-size:90px;
+    }
+
+    #musicButton{
+
+        width:65px;
+        height:65px;
+
+        font-size:30px;
+
+    }
+
+}
